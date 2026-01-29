@@ -1,12 +1,17 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
 import MainTabNavigator from "@/navigation/MainTabNavigator";
-import ModalScreen from "@/screens/ModalScreen";
+import CategoryTutorialsScreen from "@/screens/CategoryTutorialsScreen";
+import TutorialDetailScreen from "@/screens/TutorialDetailScreen";
+import ToolDetailScreen from "@/screens/ToolDetailScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
   Main: undefined;
-  Modal: undefined;
+  CategoryTutorials: { categoryId: string };
+  TutorialDetail: { tutorialId: string };
+  ToolDetail: { toolId: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -22,12 +27,19 @@ export default function RootStackNavigator() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Modal"
-        component={ModalScreen}
-        options={{
-          presentation: "modal",
-          headerTitle: "Modal",
-        }}
+        name="CategoryTutorials"
+        component={CategoryTutorialsScreen}
+        options={{ headerTitle: "Tutorials" }}
+      />
+      <Stack.Screen
+        name="TutorialDetail"
+        component={TutorialDetailScreen}
+        options={{ headerTitle: "Tutorial" }}
+      />
+      <Stack.Screen
+        name="ToolDetail"
+        component={ToolDetailScreen}
+        options={{ headerTitle: "Tool" }}
       />
     </Stack.Navigator>
   );

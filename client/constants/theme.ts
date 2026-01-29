@@ -1,30 +1,48 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+const primaryGreen = "#4CAF50";
+const secondaryCyan = "#03DAC6";
 
 export const Colors = {
   light: {
-    text: "#11181C",
-    buttonText: "#FFFFFF",
+    text: "#1F1F1F",
+    textSecondary: "#5F5F5F",
+    buttonText: "#000000",
     tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconSelected: primaryGreen,
+    link: primaryGreen,
+    primary: primaryGreen,
+    secondary: secondaryCyan,
+    backgroundRoot: "#FAFAFA",
+    backgroundDefault: "#F5F5F5",
+    backgroundSecondary: "#EEEEEE",
+    backgroundTertiary: "#E0E0E0",
+    surfaceVariant: "#E8E8E8",
+    error: "#B00020",
+    success: primaryGreen,
+    divider: "#E0E0E0",
+    codeBackground: "#2C2C2C",
+    codeText: "#E0E0E0",
   },
   dark: {
-    text: "#ECEDEE",
-    buttonText: "#FFFFFF",
+    text: "#E0E0E0",
+    textSecondary: "#9E9E9E",
+    buttonText: "#000000",
     tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconSelected: primaryGreen,
+    link: primaryGreen,
+    primary: primaryGreen,
+    secondary: secondaryCyan,
+    backgroundRoot: "#121212",
+    backgroundDefault: "#1E1E1E",
+    backgroundSecondary: "#252525",
+    backgroundTertiary: "#2C2C2C",
+    surfaceVariant: "#2C2C2C",
+    error: "#CF6679",
+    success: primaryGreen,
+    divider: "#333333",
+    codeBackground: "#1A1A1A",
+    codeText: "#E0E0E0",
   },
 };
 
@@ -43,17 +61,27 @@ export const Spacing = {
 };
 
 export const BorderRadius = {
-  xs: 8,
-  sm: 12,
-  md: 18,
-  lg: 24,
-  xl: 30,
-  "2xl": 40,
-  "3xl": 50,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  "2xl": 24,
+  "3xl": 32,
   full: 9999,
 };
 
 export const Typography = {
+  display: {
+    fontSize: 32,
+    lineHeight: 40,
+    fontWeight: "500" as const,
+  },
+  headline: {
+    fontSize: 24,
+    lineHeight: 32,
+    fontWeight: "500" as const,
+  },
   h1: {
     fontSize: 32,
     lineHeight: 40,
@@ -84,6 +112,16 @@ export const Typography = {
     lineHeight: 20,
     fontWeight: "400" as const,
   },
+  label: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "500" as const,
+  },
+  code: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "400" as const,
+  },
   link: {
     fontSize: 16,
     lineHeight: 24,
@@ -93,26 +131,35 @@ export const Typography = {
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: "ui-monospace",
+    mono: "RobotoMono_400Regular",
   },
   default: {
     sans: "normal",
     serif: "serif",
     rounded: "normal",
-    mono: "monospace",
+    mono: "RobotoMono_400Regular",
   },
   web: {
     sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
-    rounded:
-      "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
+    mono: "'Roboto Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+export const CategoryColors: Record<string, string> = {
+  basics: "#4CAF50",
+  networking: "#2196F3",
+  "package-management": "#FF9800",
+  "file-system": "#9C27B0",
+  advanced: "#F44336",
+};
+
+export const DifficultyColors: Record<string, string> = {
+  beginner: "#4CAF50",
+  intermediate: "#FF9800",
+  advanced: "#F44336",
+};
